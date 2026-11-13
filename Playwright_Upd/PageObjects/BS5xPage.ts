@@ -65,7 +65,9 @@ export class BS5xPage {
     // or inside a shadow root (Playwright auto-pierces one shadow level).
     const form = page.locator('#f1_TibcoForms');
 
-    this.bsFormHeader = form.getByText("User Task");
+    // Each form opened on the same page gets the next fN_ prefix, so match the
+    // header on any instance (e.g. the form reopened after a refresh).
+    this.bsFormHeader = page.locator('[id$="_TibcoForms"]').getByText("User Task");
     this.cancelBtn    = form.locator('#f1_widget_control_cancel');
     this.submitBtn    = form.locator('#f1_widget_control_submit');
     this.textField    = form.locator('#f1_widget_control_myText');
@@ -114,8 +116,12 @@ export class BS5xPage {
   }
 
   async clickOnBS() {
-    await this.page.getByText('BS_AllTypes', { exact: true }).click();
-    await this.page.getByText('BS_AllTypes-Start Event').click();
+    const startEvent = this.page.getByText('BS_AllTypes-Start Event');
+    // The project node toggles, so only expand it when it's collapsed
+    if (!(await startEvent.isVisible())) {
+      await this.page.getByText('BS_AllTypes', { exact: true }).click();
+    }
+    await startEvent.click();
     await this.page.waitForTimeout(500);
   }
 

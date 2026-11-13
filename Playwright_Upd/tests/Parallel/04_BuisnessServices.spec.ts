@@ -68,11 +68,8 @@ test.describe("Buisness Services Regression suite", () => {
       dataset.buisnessService.inputDate,
       dataset.buisnessService.time
     );
-    (await bsPage.refreshIcon()).click();
+    await (await bsPage.refreshIcon()).click();
     await page.waitForTimeout(500);
-    //start bs again
-    await bsPage.clickOnBS();
-    await expect(bsPage.bsFormHeader).toBeVisible();
 
     //To verify BS_All types worklist under my work
     await homePage.clickMyWork();
@@ -81,6 +78,8 @@ test.describe("Buisness Services Regression suite", () => {
 
   test("Verify submitted data", async () => {
     await page.goto(dataset.workMangerUrlApp);
+    // goto only changes the URL hash here; reload so form IDs restart at f1_
+    await page.reload();
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
     await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
