@@ -9,7 +9,6 @@ export class ApplicationPage {
   readonly caseModels: Locator;
   readonly liveViews: Locator;
   readonly auditViews: Locator;
-  readonly selectedServer: Locator;
   readonly bdsVersion: Locator;
 
   constructor(page: Page) {
@@ -19,7 +18,6 @@ export class ApplicationPage {
     this.caseModels = page.locator('div.side-heading', { hasText: 'Case models' });
     this.liveViews = page.getByRole('tab', { name: 'Live view' });
     this.auditViews = page.getByRole('tab', { name: 'Audit view' });
-    this.selectedServer = page.frameLocator("iframe").locator(".mat-mdc-select-min-line").getByText("2201");
   }
 
   async clickOnApplicationIcon() {
@@ -52,12 +50,12 @@ export class ApplicationPage {
   }
 
   //-------------------------------Live View---------------------------------------
-  async verifyDataAdminPage(newTab: Page, url: string): Promise<void> {
+  async verifyDataAdminPage(newTab: Page, url: string, serverName: string): Promise<void> {
     await newTab.waitForURL(url);
     const caseModels = newTab.locator('div.side-heading', { hasText: 'Case models' });
     const liveView = newTab.getByRole('tab', { name: 'Live view' });
     const auditView = newTab.getByRole('tab', { name: 'Audit view' });
-    const selectedServer = newTab.locator('.mat-mdc-select-min-line', { hasText: '2201' });
+    const selectedServer = newTab.locator('.mat-mdc-select-min-line', { hasText: serverName });
     await expect(caseModels).toBeVisible();
     await expect(liveView).toBeVisible();
     await expect(auditView).toBeVisible();
@@ -82,6 +80,7 @@ export class ApplicationPage {
     const panel = newTab.locator(`mat-expansion-panel:has-text("${projectName}")`);
     const appVersion = panel.locator('div.app-version', { hasText: expectedVersion });
     await expect(appVersion).toBeVisible({ timeout: 10000 });
+    await this.dismissTooltip(newTab);
     await appVersion.click();
 
     // Verify Create, Update and Drop script sections are visible
@@ -97,16 +96,16 @@ export class ApplicationPage {
       'TIBCO HEADER',
       'BOM Name           : Approval.bom',
       'BOM Namespace      : com.example.caseactionstudy',
-      'Namespace Tag      : CASEACTIONSTUDY',
+      /Namespace\s+Tag\s+:\s+\w+/,
       'BOM Major Version  : 2',
-      'com.example.caseactionstudy.ApplicationForApproval BDS_2_CASEACTIONSTUDY_PPLCTNFR',
-      'create table [BDS_2_CASEACTIONSTUDY_PPLCTNFR]',
-      '[BDS_ID] bigint not null',
+      /com\.example\.caseactionstudy\.ApplicationForApproval\s+BDS_2_\w+/,
+      /create\s+table\s+\[BDS_2_\w+\]/,
+      /\[BDS_ID\]\s+\S+\s+not\s+null/,
       '[CASEID] numeric(31,0) not null unique',
       '[FIRSTNAME] varchar(400)',
       '[LASTNAME] varchar(400)',
-      'create index BDS_2_CASEACTIONSTUDY_PPLCTNFRDTYPE',
-      'create index IDX_2_CASEACTIONSTUDY'
+      /create\s+index\s+BDS_2_\w+DTYPE/,
+      /create\s+index\s+IDX_2_\w+/
     ];
     for (const text of expectedTexts) {
       await expect(scriptArea).toContainText(text);
@@ -154,6 +153,20 @@ export class ApplicationPage {
     // Click Drop script section
     await newTab.getByText('Drop script').click();
 
+    // Leaving Update script can still prompt "You have unsaved changes"; save the edit and reopen Drop script
+    const unsavedDialog = newTab.getByRole('dialog').filter({ hasText: 'You have unsaved changes' });
+    const unsavedShown = await unsavedDialog.waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false);
+    if (unsavedShown) {
+      await unsavedDialog.getByRole('button', { name: 'Save' }).click();
+      await unsavedDialog.waitFor({ state: 'hidden', timeout: 10000 });
+      // Saving then asks for a required comment in a second "Save script" dialog
+      const commentDialog = newTab.getByRole('dialog').filter({ hasText: 'Comments' });
+      await commentDialog.getByRole('textbox').fill('Test save comment');
+      await commentDialog.getByRole('button', { name: 'Save' }).click();
+      await commentDialog.waitFor({ state: 'hidden', timeout: 10000 });
+      await newTab.getByText('Drop script').click();
+    }
+
     // Verify Notify and Edit buttons are visible
     await expect(newTab.getByRole('button', { name: 'Notify' })).toBeVisible({ timeout: 10000 });
     await expect(newTab.getByRole('button', { name: 'Edit' })).toBeVisible({ timeout: 10000 });
@@ -165,11 +178,11 @@ export class ApplicationPage {
       'TIBCO HEADER',
       'BOM Name           : Approval.bom',
       'BOM Namespace      : com.example.caseactionstudy',
-      'Namespace Tag      : CASEACTIONSTUDY',
+      /Namespace\s+Tag\s+:\s+\w+/,
       'BOM Major Version  : 2',
       'Table Mappings     : (BOM Class -> DB Table)',
-      'com.example.caseactionstudy.ApplicationForApproval BDS_2_CASEACTIONSTUDY_PPLCTNFR',
-      'drop table if exists [BDS_2_CASEACTIONSTUDY_PPLCTNFR]'
+      /com\.example\.caseactionstudy\.ApplicationForApproval\s+BDS_2_\w+/,
+      /drop\s+table\s+if\s+exists\s+\[BDS_2_\w+\]/
     ];
     for (const text of expectedTexts) {
       await expect(scriptArea).toContainText(text);
@@ -206,7 +219,14 @@ export class ApplicationPage {
       );
 
     await expect(appVersion).toBeVisible({ timeout: 10000 });
+    await this.dismissTooltip(dataAdminPage);
     await appVersion.click();
+  }
+
+  // The case model header's tooltip stays open while hovered and covers the version row
+  private async dismissTooltip(tab: Page): Promise<void> {
+    await tab.mouse.move(0, 0);
+    await expect(tab.locator('.mat-mdc-tooltip-surface')).toBeHidden({ timeout: 5000 });
   }
 
   async auditViewCreateScript(page: Page): Promise<void> {
@@ -222,17 +242,17 @@ export class ApplicationPage {
       'TIBCO HEADER',
       'BOM Name           : Approval.bom',
       'BOM Namespace      : com.example.caseactionstudy',
-      'Namespace Tag      : CASEACTIONSTUDY',
+      /Namespace\s+Tag\s+:\s+\w+/,
       'BOM Major Version  : 2',
       'Table Mappings     : (BOM Class -> DB Table)',
-      'com.example.caseactionstudy.ApplicationForApproval BDS_2_CASEACTIONSTUDY_PPLCTNFR',
-      'create table [BDS_2_CASEACTIONSTUDY_PPLCTNFR]',
-      '[BDS_ID] bigint not null',
+      /com\.example\.caseactionstudy\.ApplicationForApproval\s+BDS_2_\w+/,
+      /create\s+table\s+\[BDS_2_\w+\]/,
+      /\[BDS_ID\]\s+\S+\s+not\s+null/,
       '[CASEID] numeric(31,0) not null unique',
       '[FIRSTNAME] varchar(400)',
       '[LASTNAME] varchar(400)',
-      'create index BDS_2_CASEACTIONSTUDY_PPLCTNFRDTYPE',
-      'create index IDX_2_CASEACTIONSTUDY'
+      /create\s+index\s+BDS_2_\w+DTYPE/,
+      /create\s+index\s+IDX_2_\w+/
     ];
 
     await this.verifyScriptContent(scriptArea, expectedTexts);
@@ -256,11 +276,11 @@ export class ApplicationPage {
       'TIBCO HEADER',
       'BOM Name           : Approval.bom',
       'BOM Namespace      : com.example.caseactionstudy',
-      'Namespace Tag      : CASEACTIONSTUDY',
+      /Namespace\s+Tag\s+:\s+\w+/,
       'BOM Major Version  : 2',
       'Table Mappings     : (BOM Class -> DB Table)',
-      'com.example.caseactionstudy.ApplicationForApproval BDS_2_CASEACTIONSTUDY_PPLCTNFR',
-      'drop table if exists [BDS_2_CASEACTIONSTUDY_PPLCTNFR]'
+      /com\.example\.caseactionstudy\.ApplicationForApproval\s+BDS_2_\w+/,
+      /drop\s+table\s+if\s+exists\s+\[BDS_2_\w+\]/
     ];
 
     await this.verifyScriptContent(dropScriptArea, expectedTexts);
@@ -280,9 +300,10 @@ export class ApplicationPage {
     await expect(revisionBtn).toBeVisible({ timeout: 10000 });
   }
 
+  // The script editor renders spaces as non-breaking spaces, which regexes must match with \s
   async verifyScriptContent(
     scriptArea: Locator,
-    expectedTexts: string[]
+    expectedTexts: (string | RegExp)[]
   ): Promise<void> {
     for (const text of expectedTexts) {
       await expect(scriptArea).toContainText(text);

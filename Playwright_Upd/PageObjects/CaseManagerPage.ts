@@ -912,6 +912,8 @@ export class CaseManagerPage {
   //Case Details-- Work items
   async clickOnWorkItems() {
     await this.page.getByText("Work items").first().click();
+    // Leaving an open form (e.g. View Case) first asks "Do you want to close this form?"
+    await this.confirmCloseWarning();
     await this.page.waitForTimeout(1000);
   }
   async workItemsHeader() {

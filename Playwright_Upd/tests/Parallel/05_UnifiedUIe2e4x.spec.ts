@@ -247,6 +247,8 @@ test.describe("Cases e2e suite", () => {
   test("Verify the data for Order Case", async () => {
     // Navigate to the Work Manager application URL
     await page.goto(dataset.workMangerUrlApp);
+    // goto only changes the URL hash, so leave the Audit screen via Business Services to show the server switcher
+    await homePage.clickOnBuisnessService();
     // Select the target server from the global switcher
     await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
     // Confirm the server selection
@@ -490,7 +492,7 @@ test.describe("Data Admin e2e suite", () => {
     await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName);
 
     // Step 7: Verify Data Admin page URL
-    await appPage.verifyDataAdminPage(dataAdminPage, dataset.DataAdminURL);
+    await appPage.verifyDataAdminPage(dataAdminPage, dataset.DataAdminURL, dataset.ServerName);
 
     // Step 8: Close the Data Admin tab
     await dataAdminPage.close();
