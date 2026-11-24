@@ -996,7 +996,7 @@ export class CaseManagerPage {
   }
 
   async caseDocumentUpload(desc: string, fileName: string) {
-    (await this.uploadBtn()).click();
+    await (await this.uploadBtn()).click();
     await this.page.waitForTimeout(500);
     await this.page.locator("#document-description #input").fill(desc);
     //uploading doc
@@ -1006,7 +1006,10 @@ export class CaseManagerPage {
     );
     //Upload btn
     await this.page.locator(".action-buttons twc-button").last().click();
-    await this.page.waitForTimeout(1000);
+    // Closing the dialog before the upload finishes loses it, and slower machines (Jenkins) need more than a fixed delay
+    await this.page
+      .locator("twc-alert", { hasText: `${fileName} uploaded` })
+      .waitFor({ state: "attached", timeout: 30000 });
     //Done btn
     await this.page.locator(".cancel-button").click();
   }

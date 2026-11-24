@@ -41,8 +41,11 @@ export class ApplicationPage {
   async ensureServerSelected(tab: Page, serverName: string): Promise<void> {
     const serverDisplay = tab.locator('.mat-mdc-select-min-line');
     await serverDisplay.waitFor({ state: 'visible', timeout: 10000 });
-    const currentServer = await serverDisplay.textContent();
-    if (!currentServer?.includes(serverName)) {
+    // The selected server name loads a moment after the box appears, so give it time before switching
+    const alreadySelected = await expect(serverDisplay)
+      .toContainText(serverName, { timeout: 5000 })
+      .then(() => true, () => false);
+    if (!alreadySelected) {
       await serverDisplay.click();
       await tab.locator('mat-option', { hasText: serverName }).click();
     }

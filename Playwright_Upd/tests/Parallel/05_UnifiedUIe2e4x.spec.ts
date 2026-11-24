@@ -28,6 +28,10 @@ const dataset = JSON.parse(
   JSON.stringify(require("../../fixtures/TestData.json"))
 );
 
+// Tests share one page and build on each other's state, so run them in order: after a failure the
+// rest are skipped instead of failing on a blank page, and a retry reruns the whole file from the start
+test.describe.configure({ mode: "serial" });
+
 // Declare shared page instance used across all tests in this file
 let page: Page;
 // Declare Page Object Manager instance to initialize all page objects
@@ -150,9 +154,10 @@ test.describe("Buisness Services e2e suite", () => {
     await bsPage.clickOnBusinessService();
 
     // Verify both Cancel and Submit buttons are visible on the form
+    // The form can take longer than the default 5s to load on slower machines (Jenkins)
     await Promise.all([
-      expect(bsPage.cancelBtn).toBeVisible(),
-      expect(bsPage.submitBtn).toBeVisible(),
+      expect(bsPage.cancelBtn).toBeVisible({ timeout: 15000 }),
+      expect(bsPage.submitBtn).toBeVisible({ timeout: 15000 }),
     ]);
 
     // Verify all pre-filled form details match expected values from test data
