@@ -84,7 +84,7 @@ test.describe("Buisness Services Pageflow(BSPF2) Regression suite", () => {
         await page.goto(dataset.workMangerUrlApp);
         await page.waitForLoadState("domcontentloaded");
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
 
         //To verify BS header
@@ -117,7 +117,7 @@ test.describe("Buisness Services Pageflow(BSPF2) Regression suite", () => {
         test.info().annotations.push({ type: 'testId', description: 'BPMX-18843' });
 
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
 
         //To verify BS header
@@ -219,7 +219,7 @@ test.describe("Buisness Services Pageflow(BSPF2) Regression suite", () => {
             await page.goto(dataset.workMangerUrlApp);
             await page.waitForLoadState("domcontentloaded");
             await homePage.clickOnBuisnessService();
-            await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+            await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
             await cmPage.clickOnConfirmServerSelectionBtn();
 
             //To verify BS header
@@ -279,7 +279,7 @@ test.describe("Buisness Services Pageflow(BSPF2) Regression suite", () => {
             await page.goto(dataset.workMangerUrlApp);
             await page.waitForLoadState("domcontentloaded");
             await homePage.clickOnBuisnessService();
-            await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+            await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
             await cmPage.clickOnConfirmServerSelectionBtn();
 
             //To verify BS header

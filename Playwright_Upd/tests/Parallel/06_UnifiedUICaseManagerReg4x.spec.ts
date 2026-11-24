@@ -50,7 +50,7 @@ async function navigateToApplicationForApproval(): Promise<void> {
   await page.goto(dataset.workMangerUrlApp);
   await page.waitForLoadState("domcontentloaded");
   await homePage.clickOnBuisnessService();
-  await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+  await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
   await cmPage.clickOnConfirmServerSelectionBtn();
   await cmPage.navigateToCaseManager();
   await cmPage.clickOnApplicationForApproval();
@@ -202,7 +202,7 @@ test.describe.serial("Adhoc tasks test for Case Manager", () => {
     await page.goto(dataset.workMangerUrlApp);
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
-    await customCmds.changeServer(dataset.ServerName);
+    await customCmds.changeServer(dataset.ServerName1);
     await processPage.naviagteToProcessTab();
     await processPage.startProcess("adhocTaskTesting", "adhocTaskTestingProcess");
     await page.waitForTimeout(3000);
@@ -224,7 +224,7 @@ test.describe.serial("Adhoc tasks test for Case Manager", () => {
     /*await page.goto(dataset.workMangerUrlApp);
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
-    await customCmds.changeServer(dataset.ServerName);*/
+    await customCmds.changeServer(dataset.ServerName1);*/
     await cmPage.navigateToCaseManager();
     await cmPage.clickOnAdhocCase();
     await cmPage.clickOnCaseByCaseIdentifier(caseIdentifierId);
@@ -240,7 +240,7 @@ test.describe.serial("Adhoc tasks test for Case Manager", () => {
     /*await page.goto(dataset.workMangerUrlApp);
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
-    await customCmds.changeServer(dataset.ServerName);*/
+    await customCmds.changeServer(dataset.ServerName1);*/
     await homePage.clickMyWork();
     await homePage.openWorklist("automacticAdhocTask");
     await wlPage.submitAdhocTask();
@@ -258,7 +258,7 @@ test.describe.serial("Adhoc tasks test for Case Manager", () => {
     /*await page.goto(dataset.workMangerUrlApp);
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
-    await customCmds.changeServer(dataset.ServerName);*/
+    await customCmds.changeServer(dataset.ServerName1);*/
     await cmPage.navigateToCaseManager();
     await cmPage.clickOnAdhocCase();
     await cmPage.clickOnCaseByCaseIdentifier(caseIdentifierId);
@@ -295,7 +295,7 @@ test.describe.serial("Adhoc tasks test for Case Manager", () => {
     /*await page.goto(dataset.workMangerUrlApp);
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
-    await customCmds.changeServer(dataset.ServerName);*/
+    await customCmds.changeServer(dataset.ServerName1);*/
     await cmPage.navigateToCaseManager();
     await cmPage.clickOnAdhocCase();
     await cmPage.clickOnCaseByCaseIdentifier(caseIdentifierId);
@@ -317,7 +317,7 @@ test.describe.serial("Adhoc tasks test for Case Manager", () => {
     await page.goto(dataset.workMangerUrlApp);
     await page.waitForLoadState("domcontentloaded");
     await homePage.clickOnBuisnessService();
-    await customCmds.changeServer(dataset.ServerName);
+    await customCmds.changeServer(dataset.ServerName1);
     await homePage.clickMyWork();
     await homePage.openWorklist("DisplayDetails");
     await wlPage.submitAdhocTask();
@@ -527,7 +527,7 @@ test.describe("Pre requisite LDAP - to test Case Manager ", () => {
     await test.step("Login as Richard Cresswell and navigate to Case Manager", async () => {
       await page.context().clearCookies();
       await customCmds.loginWebComponent(page, TestData.webcomponenturl, TestData.username5, TestData.password2);
-      await customCmds.changeServer(dataset.ServerName);
+      await customCmds.changeServer(dataset.ServerName1);
       await cmPage.navigateToCaseManager();
       await cmPage.clickOnApplicationForApproval();
     });

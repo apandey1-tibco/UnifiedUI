@@ -140,7 +140,7 @@ test.describe("Buisness Services e2e suite", () => {
     // Click on Business Service to enter the application
     await homePage.clickOnBuisnessService();
     // Select the target server from the global server switcher
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     // Confirm the server selection by clicking the confirm button
     await cmPage.clickOnConfirmServerSelectionBtn();
 
@@ -195,7 +195,7 @@ test.describe("Work Item e2e suite", () => {
     // Click on Business Service to enter the application
     await homePage.clickOnBuisnessService();
     // Select the target server from the global server switcher
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     // Confirm the server selection
     await cmPage.clickOnConfirmServerSelectionBtn();
     // Click on "My Work" to navigate to the work items list
@@ -228,7 +228,7 @@ test.describe("Audit e2e suite", () => {
     await homePage.clickOnBuisnessService();
 
     // Step 3: Select the target server from the global switcher and confirm selection
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     await cmPage.clickOnConfirmServerSelectionBtn();
 
     // Step 4: Navigate to the Audit section from the left navigation menu
@@ -255,7 +255,7 @@ test.describe("Cases e2e suite", () => {
     // goto only changes the URL hash, so leave the Audit screen via Business Services to show the server switcher
     await homePage.clickOnBuisnessService();
     // Select the target server from the global switcher
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     // Confirm the server selection
     await cmPage.clickOnConfirmServerSelectionBtn();
     // Wait for the DOM to fully load after server selection
@@ -484,7 +484,7 @@ test.describe("Data Admin e2e suite", () => {
     await homePage.clickOnBuisnessService();
 
     // Step 3: Select server from global switcher and confirm
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     await cmPage.clickOnConfirmServerSelectionBtn();
 
     // Step 4: Click on Application icon
@@ -494,10 +494,10 @@ test.describe("Data Admin e2e suite", () => {
     const dataAdminPage = await appPage.clickDataAdminAndGetNewTab();
 
     // Step 6: Ensure correct server is selected
-    await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName);
+    await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName1);
 
     // Step 7: Verify Data Admin page URL
-    await appPage.verifyDataAdminPage(dataAdminPage, dataset.DataAdminURL, dataset.ServerName);
+    await appPage.verifyDataAdminPage(dataAdminPage, dataset.DataAdminURL, dataset.ServerName1);
 
     // Step 8: Close the Data Admin tab
     await dataAdminPage.close();
@@ -513,7 +513,7 @@ test.describe("Data Admin e2e suite", () => {
     await homePage.clickOnBuisnessService();
 
     // Step 3: Select server from global switcher and confirm
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     await cmPage.clickOnConfirmServerSelectionBtn();
 
     // Step 4: Click on Application icon
@@ -523,7 +523,7 @@ test.describe("Data Admin e2e suite", () => {
     const dataAdminPage = await appPage.clickDataAdminAndGetNewTab();
 
     // Step 6: Ensure correct server is selected
-    await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName);
+    await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName1);
 
     // Step 7: Verify Case Model session and Create Script tab on Live View screen
     await appPage.liveViewCreateScript(
@@ -551,7 +551,7 @@ test.describe("Data Admin e2e suite", () => {
     await homePage.clickOnBuisnessService();
 
     // Step 3: Select server from global switcher and confirm
-    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+    await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
     await cmPage.clickOnConfirmServerSelectionBtn();
 
     // Step 4: Click on Application icon
@@ -561,7 +561,7 @@ test.describe("Data Admin e2e suite", () => {
     const dataAdminPage = await appPage.clickDataAdminAndGetNewTab();
 
     // Step 6: Ensure correct server is selected
-    await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName);
+    await appPage.ensureServerSelected(dataAdminPage, dataset.ServerName1);
 
     // Step 7: Navigate to Audit view tab on the Data Admin screen
     await appPage.navigateToAuditView(dataAdminPage);

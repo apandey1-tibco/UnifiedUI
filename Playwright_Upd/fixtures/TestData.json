@@ -61,8 +61,8 @@
   "LangProject": "LanguageTest",
   "LangProjectRasc": "LanguageTest-dev-1.0.rasc",
   "LangProjProcess": "ConfigTestProcessProject",
-  "ServerName": "oel901",
-  "ServerName1": "19l02",
+  "ServerName": "Local server",
+  "ServerName1": "oel901",
   "ServerName19l02": "win19l02",
   "DataAdminURL": "http://gasdbpmrhel8x01.dev.tibco.com/apps/data-admin/#/liveView?bpmeapp=true",
   "caseDetailWI": {

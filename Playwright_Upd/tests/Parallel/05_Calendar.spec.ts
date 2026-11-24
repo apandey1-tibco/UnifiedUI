@@ -40,7 +40,7 @@ test.describe.serial("Calendar UI Regression Suite", () => {
     await page.goto(testData.calendarurl);
     await page.waitForTimeout(2000);
     await expect(calendarPage.calendarWelcomeTitle).toContainText("Calendar");
-    await customCmds.serverSelectAngular(" Local Server ");
+    await customCmds.serverSelectAngular(testData.ServerName);
   });
 
   test("Create_BaseCalendar", async () => {
@@ -941,7 +941,7 @@ test.describe.serial("Calendar UI Regression Suite", () => {
     await page.goto(testData.orgbrowserurl);
     await page.waitForTimeout(3000);
     //await expect(ob.OrgBrowserWelcomeTitle).toContainText('Welcome to Org Browser');
-    await ob.selectServer(' Local server ');
+    await ob.selectServer(testData.ServerName);
     //await page.getByText('select server').click();
     //await page.getByRole('option', { name: ' Local server ' }).click();
 

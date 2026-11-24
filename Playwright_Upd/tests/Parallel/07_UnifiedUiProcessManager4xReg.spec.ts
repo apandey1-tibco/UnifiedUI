@@ -38,7 +38,7 @@ test.describe("Verify Process Manager basic flow regression suite", () => {
         await page.goto(dataset.workMangerUrl);
         await page.waitForLoadState("domcontentloaded");
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
         await processPage.naviagteToProcessTab();
 
@@ -189,7 +189,7 @@ test.describe("Verify Process Manager Halted management flow", () => {
         await page.goto(dataset.workMangerUrl);
         await page.waitForLoadState("domcontentloaded");
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
         await processPage.naviagteToProcessTab();
 
@@ -327,7 +327,7 @@ test.describe("Verify Process Manager Find Instances flow", () => {
         await page.goto(dataset.workMangerUrl);
         await page.waitForLoadState("domcontentloaded");
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
 
         await processPage.naviagteToProcessTab();
@@ -481,7 +481,7 @@ test.describe("Verify Process template filter flow", () => {
         await page.goto(dataset.workMangerUrl);
         await page.waitForLoadState("domcontentloaded");
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
 
         // Navigate to the Process Manager tab
@@ -758,7 +758,7 @@ test.describe("Verify Bulk Process flow", () => {
         await page.goto(dataset.workMangerUrl);
         await page.waitForLoadState("domcontentloaded");
         await homePage.clickOnBuisnessService();
-        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
+        await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName1);
         await cmPage.clickOnConfirmServerSelectionBtn();
 
         // Navigate to the Process Manager tab

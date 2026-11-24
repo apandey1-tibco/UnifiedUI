@@ -431,9 +431,13 @@ export class ProcessPage {
   }
 
   async filterByState(state: string) {
-    await this.page.getByRole("combobox").first().click();
-    await this.page.waitForTimeout(500);
-    await this.page.locator(`twc-option[value="${state.toUpperCase()}"]`).click({ force: true });
+    const option = this.page.locator(`twc-option[value="${state.toUpperCase()}"]`);
+    // The dropdown can fail to open while the instance list is still refreshing, so retry until it does
+    await expect(async () => {
+      await this.page.getByRole("combobox").first().click();
+      await expect(option).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 15000 });
+    await option.click();
   }
 
   async templateFilter(packageName: string) {
