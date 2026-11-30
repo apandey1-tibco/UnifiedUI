@@ -60,7 +60,11 @@ test.describe("Case Manager Regression suite", () => {
     await homePage.clickOnBuisnessService();
     await cmPage.selectServerFromGlobalSwitcher(dataset.ServerName);
     await cmPage.clickOnConfirmServerSelectionBtn();
-    await cmPage.navigateToCaseManager();
+    // On slower machines (Jenkins) the Case Manager click can be lost while the app reloads after the server switch
+    await expect(async () => {
+      await cmPage.navigateToCaseManager();
+      await expect(cmPage.caseOrder).toBeVisible({ timeout: 10000 });
+    }).toPass({ timeout: 40000 });
     await cmPage.clickOnCaseOrder();
   });
 
@@ -212,19 +216,12 @@ test.describe("Case Manager Regression suite", () => {
 
     //view case
     await cmPage.clickOnviewCase();
-    expect(await wlPage.orderID.inputValue()).toBe(
-      dataset.orderDetails.orderID
-    );
-    expect(await wlPage.orderState.inputValue()).toBe(
-      dataset.orderDetails.orderState.packed
-    );
-    expect(await wlPage.name.inputValue()).toBe(dataset.orderDetails.name);
-    expect(await wlPage.quantity.inputValue()).toBe(
-      dataset.orderDetails.quantity
-    );
-    expect(await wlPage.product.inputValue()).toBe(
-      dataset.orderDetails.product
-    );
+    // toHaveValue retries until the form has loaded its data; reading inputValue() once can catch it empty
+    await expect(wlPage.orderID).toHaveValue(dataset.orderDetails.orderID);
+    await expect(wlPage.orderState).toHaveValue(dataset.orderDetails.orderState.packed);
+    await expect(wlPage.name).toHaveValue(dataset.orderDetails.name);
+    await expect(wlPage.quantity).toHaveValue(dataset.orderDetails.quantity);
+    await expect(wlPage.product).toHaveValue(dataset.orderDetails.product);
     await cmPage.clickOnSubmitBtn();
   });
 
@@ -283,30 +280,21 @@ test.describe("Case Manager Regression suite", () => {
     await (await cmPage.workItem()).click();
     await page.waitForTimeout(700);
 
+    // toHaveValue/toContainText retry until the work item form has loaded; a single read can catch it empty
     //To verify Additional Order State
-    expect(await wlPage.orderState.nth(0).inputValue()).toBe(
-      dataset.orderDetails.orderState.picked
-    );
+    await expect(wlPage.orderState.nth(0)).toHaveValue(dataset.orderDetails.orderState.picked);
     //To verify Order ID
-    expect(await wlPage.orderID.nth(1).inputValue()).toBe(
-      dataset.orderDetails.orderID
-    );
+    await expect(wlPage.orderID.nth(1)).toHaveValue(dataset.orderDetails.orderID);
     //To verify Order state
-    expect(await wlPage.orderState.nth(1).inputValue()).toBe(
-      dataset.orderDetails.orderState.packed
-    );
+    await expect(wlPage.orderState.nth(1)).toHaveValue(dataset.orderDetails.orderState.packed);
     //To verify Order name
-    expect(await wlPage.name.inputValue()).toBe(dataset.orderDetails.name);
+    await expect(wlPage.name).toHaveValue(dataset.orderDetails.name);
     //To verift Order quantity
-    expect(await wlPage.quantity.inputValue()).toBe(
-      dataset.orderDetails.quantity
-    );
+    await expect(wlPage.quantity).toHaveValue(dataset.orderDetails.quantity);
     //To verify product
-    expect(await wlPage.product.inputValue()).toBe(
-      dataset.orderDetails.product
-    );
+    await expect(wlPage.product).toHaveValue(dataset.orderDetails.product);
     //To verify state -- opened after clicking WI
-    expect(await (await cmPage.workItem()).innerText()).toContain("Opened");
+    await expect(await cmPage.workItem()).toContainText("Opened");
     //close WI
     await cmPage.closeWorkItem();
     expect(await cmPage.alertMsg()).toContain("Work item saved successfully.");
