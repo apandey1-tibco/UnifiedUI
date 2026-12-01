@@ -97,7 +97,7 @@ test.describe("LDAP Container Management", () => {
     // Proceed to Choose LDAP source
     await page.waitForTimeout(1000);
     await obPage.containerCreation_NextButton().first().click();
-    await expect(obPage.chooseLDAPSource_PageHeader().nth(1)).toContainText("Choose LDAP source");
+    await expect(obPage.chooseLDAPSource_PageHeader()).toContainText("Choose LDAP source");
 
     // Select alias from dropdown
     await obPage.ldapSource_AliasList().click();

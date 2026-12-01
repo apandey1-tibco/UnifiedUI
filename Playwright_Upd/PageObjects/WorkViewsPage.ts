@@ -757,9 +757,11 @@ export class WorkViewsPage {
 
   async workViewFilter(wvName: string) {
     await this.addRuleButton.click();
-    // await this.page.locator(".fieldData .select__combobox").click();
-    await this.page.getByText("Id Name Description", { exact: true }).click();
-    await this.page.getByRole("option", { name: "Name" }).click();
+    // The rule's field dropdown is <twc-select class="fieldData"> (defaults to "id");
+    // the rule just added is the last one. Open it, then pick the "name" option.
+    const fieldSelect = this.page.locator("twc-select.fieldData").last();
+    await fieldSelect.click();
+    await fieldSelect.locator('twc-option[value="name"]').click();
     await this.page.getByRole("textbox").fill(wvName);
     await this.page.getByRole("button", { name: "Save" }).click();
     await this.page.waitForTimeout(1000);

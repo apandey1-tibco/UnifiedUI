@@ -74,7 +74,6 @@ test.describe("Pre requisite Deployments", () => {
     // Verify the Choose LDAP Source Page Header
     const chooseLDAPSourceHeader = await ob
       .chooseLDAPSource_PageHeader()
-      .nth(1)
       .textContent();
     expect(chooseLDAPSourceHeader).toContain("Choose LDAP source");
 
@@ -275,10 +274,13 @@ test.describe("Work views Regression Suite", () => {
 
 test.describe("Work view Tear down", () => {
   test("Delete Ldap container", async () => {
-    await page.goto(TestData.ldapContainersurl);
-    //await ob.View_Manage_GoBtn("Manage LDAP containers").click();
+    // Go via the Org Browser home: the containers URL renders blank on a fresh page
+    await page.goto(TestData.orgbrowserurl);
+    await ob.View_Manage_GoBtn("Manage LDAP containers").click();
 
-    (await ob.ldap_more_Btn("DynamicOrg")).click();
+    // The more (⋮) button only becomes visible while the container card is hovered
+    await ob.LDAP_hover_LDAPName("DynamicOrg").hover();
+    await ob.ldap_more_Btn("DynamicOrg").click();
 
     await ob.ldap_options("Delete").click();
 
